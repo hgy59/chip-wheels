@@ -1,0 +1,15 @@
+# 
+# add ldflag to strip shared controller library
+# 
+--- a/src/controller/python/BUILD.gn	2025-09-01 21:50:46.427908300 +0200
++++ b/src/controller/python/BUILD.gn	2025-09-01 21:52:59.977882928 +0200
+@@ -47,6 +47,9 @@
+ 
+   defines = []
+ 
++  # strip library
++  ldflags = [ "-s" ]
++
+   if (chip_support_commissioning_in_controller) {
+     sources += [
+       "ChipCommissionableNodeController-ScriptBinding.cpp",
